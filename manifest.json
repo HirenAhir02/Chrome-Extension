@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Apple Liquid Glass Ultimate",
+  "version": "1.0",
+  "description": "A premium Apple-style liquid glass new tab with weather, shortcuts, and more.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["storage", "geolocation"],
+  "icons": {
+  }
+}

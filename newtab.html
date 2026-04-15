@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid Glass Tab</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-layer" id="bg-layer">
+        <div class="liquid-bg" id="liquid-bg">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+    </div>
+
+    <div class="glass-btn squircle-icon fixed-top-left" id="menu-btn">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="top-right-group">
+        <div class="glass-card battery-card" id="battery-widget">
+            <div class="ring-wrapper">
+                <svg class="progress-ring" width="80" height="80">
+                    <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent" r="32" cx="40" cy="40"/>
+                    <circle class="progress-ring__circle" id="batt-circle" stroke="#34C759" stroke-width="6" fill="transparent" r="32" cx="40" cy="40"/>
+                </svg>
+                <i class="fas fa-laptop batt-icon"></i>
+            </div>
+            <span class="batt-text" id="batt-level">--%</span>
+        </div>
+
+        <div class="watch-column">
+            <div class="clock-frame">
+                <div class="clock-face" id="clock-ticks">
+                    <span class="num n12">12</span><span class="num n1">1</span><span class="num n2">2</span><span class="num n3">3</span><span class="num n4">4</span><span class="num n5">5</span><span class="num n6">6</span><span class="num n7">7</span><span class="num n8">8</span><span class="num n9">9</span><span class="num n10">10</span><span class="num n11">11</span>
+                    <div class="hand hour-hand"></div><div class="hand minute-hand"></div><div class="hand second-hand"></div><div class="center-dot"></div>
+                </div>
+            </div>
+            <div class="info-pills" id="info-pills-container">
+                <div class="glass-pill" id="custom-text-pill">Hiren 😎</div>
+                <div class="glass-pill date-pill" id="date-pill">Sat, Jan 10</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-container-top">
+        <div class="search-capsule">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search web...">
+        </div>
+    </div>
+
+    <div class="dock-wrapper">
+        <div class="glass-dock" id="dock-container"></div>
+    </div>
+
+    <div class="apps-launcher-wrapper" id="apps-launcher-wrapper">
+        <div class="google-apps-grid" id="google-apps-menu"></div>
+        <div class="glass-btn squircle-icon" id="apps-btn"><i class="fas fa-th"></i></div>
+    </div>
+
+    <div class="settings-sidebar" id="settings-sidebar">
+        <div class="sidebar-header">
+            <h2>Settings</h2>
+            <div class="glass-btn squircle-icon close-btn" id="close-settings"><i class="fas fa-times"></i></div>
+        </div>
+        <div class="sidebar-scroll-content">
+            <div class="sidebar-section">
+                <h3>Theme & Wallpaper</h3>
+                <div class="color-grid">
+                    <div class="color-option" style="background: #FF3B30;" data-color="#FF3B30"></div>
+                    <div class="color-option" style="background: #FF9500;" data-color="#FF9500"></div>
+                    <div class="color-option" style="background: #FFCC00;" data-color="#FFCC00"></div>
+                    <div class="color-option" style="background: #34C759;" data-color="#34C759"></div>
+                    <div class="color-option" style="background: #007AFF;" data-color="#007AFF"></div>
+                    <div class="color-option" style="background: #5856D6;" data-color="#5856D6"></div>
+                    <div class="color-option" style="background: #AF52DE;" data-color="#AF52DE"></div>
+                    <div class="color-option" style="background: #FF2D55;" data-color="#FF2D55"></div>
+                    <div class="color-option custom-picker"><i class="fas fa-eye-dropper"></i><input type="color" id="custom-theme-color" value="#ffffff"></div>
+                </div>
+                <div class="wallpaper-controls">
+                    <input type="file" id="wallpaper-upload" accept="image/*" hidden>
+                    <button class="glass-action-btn" id="upload-btn"><i class="fas fa-image"></i> Upload Wallpaper</button>
+                    <button class="glass-icon-btn delete-wp" id="delete-wallpaper" title="Remove Wallpaper"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Widgets</h3>
+                <div class="setting-row"><span>Show Battery</span><label class="switch"><input type="checkbox" id="toggle-battery" checked><span class="slider round"></span></label></div>
+                <div class="setting-row"><span>Show Labels</span><label class="switch"><input type="checkbox" id="toggle-pills" checked><span class="slider round"></span></label></div>
+                <div class="setting-row"><span>Show Google Apps</span><label class="switch"><input type="checkbox" id="toggle-google-apps" checked><span class="slider round"></span></label></div>
+                <div class="input-group"><input type="text" id="custom-text-input" placeholder="Label Text (Max 25 chars)" maxlength="25"></div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Dock Shortcuts</h3>
+                <ul class="shortcut-list" id="manage-dock-list"></ul>
+                <div class="input-group" style="margin-top: 15px;"><input type="text" id="dock-title" placeholder="Name"></div>
+                <div class="input-group"><input type="text" id="dock-url" placeholder="URL"></div>
+                <button class="glass-action-btn" id="add-dock-item">Add Shortcut</button>
+            </div>
+        </div>
+        <div class="sidebar-footer"><button class="reset-btn" id="reset-dock">Reset Dock to Default</button></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
